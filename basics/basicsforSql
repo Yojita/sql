@@ -1,0 +1,64 @@
+1. SELECT: Choose which column you want to retrieve from table
+select column_1, column_2 from table_name;
+select name, salary from employees;
+select * from employees; //to fetch all columns
+
+2. WHERE: Filter records based on a condition
+select column from table where condition;
+select * from employees where condition;
+select * from employees where salary > 50000;
+| Operator | Meaning          |
+| -------- | ---------------- |
+| =        | Equal            |
+| >        | Greater          |
+| <        | Less             |
+| >=       | Greater or equal |
+| <=       | Less or equal    |
+| !=       | Not equal        |
+| IN       | Match list       |
+| BETWEEN  | Range            |
+| LIKE     | Pattern          |
+
+
+3. ORDER BY: Sort the result set in ascending or descending order
+SELECT columns
+FROM table
+ORDER BY column ASC|DESC;
+select salary from employees order by salary desc;
+select * from employees order by salary asc;
+select * from employees order by dept_id desc, salary desc;
+select * from employees order by dept_id, salary desc;
+
+4. GROUP BY: Groups rows to perform aggregate operations
+Usually used with:
+
+COUNT()
+SUM()
+AVG()
+MAX()
+MIN()
+select dept_id, avg(salary) from employees group by dept_id;
+
+5. HAVING: Filter grouped results
+Difference:
+WHERE: rows before grouping
+HAVING: groups after grouping
+select dept_id, avg(salary) from employees group by dept_id having avg(salary) > 50000;
+
+6. Primary Key: Unique identifier for each record in a table
+Rules:
+Must be unique
+Cannot be NULL
+Only one primary key per table
+
+7. Foreign Key
+Purpose: Creates a relationship between tables.
+A foreign key refers to a primary key in another table.
+
+Order of execution:
+1. FROM
+2. WHERE
+3. GROUP BY
+4. HAVING
+5. SELECT
+6. ORDER BY

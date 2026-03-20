@@ -1,0 +1,35 @@
+1. What is a JOIN?
+A JOIN is a SQL operation that combines rows from two or more tables based on a related column between them.
+It allows you to retrieve data from multiple tables in a single query, making it easier to analyze and work with related data.
+SELECT e.name, d.dept_name
+FROM employee e
+JOIN department d
+ON e.dept_id = d.dept_id;
+
+2. INNER JOIN (Most Important)
+Returns only matching records from both tables.
+No null values are included in the result.
+INNER JOIN = Intersection of two tables
+SELECT e.name, d.dept_name
+FROM employee e
+INNER JOIN department d
+ON e.dept_id = d.dept_id;
+
+3. LEFT JOIN (or LEFT OUTER JOIN)
+Returns all records from the left table and matching records from the right table.
+If there is no match, the result will contain NULL values for columns from the right table.
+LEFT JOIN = All records from left table + matching records from right table
+SELECT e.name, d.dept_name
+FROM employee e
+LEFT JOIN department d
+ON e.dept_id = d.dept_id;
+
+4. RIGHT JOIN (or RIGHT OUTER JOIN)
+Returns all records from the right table and matching records from the left table.
+If there is no match, the result will contain NULL values for columns from the left table.
+RIGHT JOIN = All records from right table + matching records from left table
+SELECT e.name, d.dept_name
+FROM employee e
+RIGHT JOIN department d
+ON e.dept_id = d.dept_id;
+
